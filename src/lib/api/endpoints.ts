@@ -1,0 +1,68 @@
+export const ENDPOINTS = {
+  AUTH: {
+    LOGIN: "/auth/login",
+    SIGNUP: "/auth/signup",
+    LOGOUT: "/auth/logout",
+    REFRESH: "/auth/refresh",
+    ME: "/auth/me",
+  },
+  PRODUCTS: {
+    LIST: "/products",
+    DETAIL: (id: string) => `/products/${id}`,
+    SEARCH: "/products/search",
+    CATEGORIES: "/products/categories",
+  },
+  CART: {
+    GET: "/cart",
+    ADD: "/cart/items",
+    UPDATE: (itemId: string) => `/cart/items/${itemId}`,
+    REMOVE: (itemId: string) => `/cart/items/${itemId}`,
+    CLEAR: "/cart/clear",
+  },
+  ORDERS: {
+    LIST: "/orders",
+    DETAIL: (id: string) => `/orders/${id}`,
+    CREATE: "/orders",
+    CANCEL: (id: string) => `/orders/${id}/cancel`,
+  },
+  USER: {
+    PROFILE: "/user/profile",
+    UPDATE_PROFILE: "/user/profile",
+    ADDRESSES: "/user/addresses",
+    ADD_ADDRESS: "/user/addresses",
+    UPDATE_ADDRESS: (id: string) => `/user/addresses/${id}`,
+    DELETE_ADDRESS: (id: string) => `/user/addresses/${id}`,
+    WISHLIST: "/user/wishlist",
+    TOGGLE_WISHLIST: (productId: string) => `/user/wishlist/${productId}`,
+  },
+  FOOD: {
+    RESTAURANTS: "/food/restaurants",
+    RESTAURANT: (id: string) => `/food/restaurants/${id}`,
+    MENU: (restaurantId: string) => `/food/restaurants/${restaurantId}/menu`,
+    ORDER: "/food/orders",
+  },
+  SERVICES: {
+    LIST: "/services",
+    DETAIL: (id: string) => `/services/${id}`,
+    CATEGORIES: "/services/categories",
+    BOOK: "/services/bookings",
+    MY_BOOKINGS: "/services/bookings/me",
+  },
+  INSTANT: {
+    PRODUCTS: "/instant/products",
+    CATEGORIES: "/instant/categories",
+    ORDER: "/instant/orders",
+  },
+  ERUPEE: {
+    BALANCE: "/erupee/balance",
+    TRANSACTIONS: "/erupee/transactions",
+    TRANSFER: "/erupee/transfer",
+    PAY: "/erupee/pay",
+  },
+  SELLER: {
+    REGISTER: "/seller/register",
+    DASHBOARD: "/seller/dashboard",
+    PRODUCTS: "/seller/products",
+    ORDERS: "/seller/orders",
+  },
+} as const;
